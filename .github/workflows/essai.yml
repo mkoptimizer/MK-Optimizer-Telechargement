@@ -1,0 +1,9 @@
+name: Essai
+on: push
+permissions: {}
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: openssl version && python3 --version && gh --version | head -1
