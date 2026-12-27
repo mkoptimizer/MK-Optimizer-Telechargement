@@ -1,0 +1,34 @@
+# Le bouton de mise en ligne : prend la version préparée dans la branche « depot », la contrôle, la signe, puis la propose à tous
+# les logiciels installés. Ne part JAMAIS tout seul.
+name: Mettre en ligne
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: depot
+jobs:
+  publier:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: depot
+          path: version
+          persist-credentials: false
+      - name: Contrôler et signer
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: python3 -I outils/publier.py signe version cle-publique.pem
+      - name: Envoyer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: updates-beta
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target main --title "MK Optimizer" --notes "Télécharge MK-Optimizer.msi."
+          # le paquet d'abord, la liste des versions en dernier : un logiciel ne voit jamais une version à moitié envoyée
+          gh release upload "$TAG" version/*.nupkg version/MK-Optimizer.msi --clobber
+          gh release upload "$TAG" version/mk-release.beta.json version/mk-release.beta.json.sig --clobber
+          gh release upload "$TAG" version/releases.beta.json --clobber

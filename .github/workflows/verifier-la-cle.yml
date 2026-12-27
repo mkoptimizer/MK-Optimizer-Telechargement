@@ -1,0 +1,23 @@
+# Écrit la clé PUBLIQUE dans le dépôt. La clé privée reste dans le secret UPDATE_SIGNING_KEY et n'est jamais affichée.
+name: Vérifier la clé
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: depot
+jobs:
+  cle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la clé
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: python3 -I outils/publier.py cle cle-publique.pem
+      - name: Enregistrer la clé publique
+        run: |
+          git add cle-publique.pem
+          git diff --cached --quiet && exit 0
+          git -c user.name="MK Optimizer" -c user.email="noreply@github.com" commit -m "Clé publique"
+          git push
