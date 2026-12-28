@@ -59,11 +59,15 @@ def signe(dossier, fichier_publique, cle, tmp):
         refus("le paquet ne correspond pas à son empreinte")
     ici = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     date = lambda t: t.isoformat()
+    # nouveautes.json : {"fr": ["…"], "en": ["…"], "es": ["…"], "ru": ["…"]}, montré dans la fenêtre « Mise à jour »
+    nouveau = json.loads((d / "nouveautes.json").read_text("utf-8"))
+    if set(nouveau) != {"fr", "en", "es", "ru"} or not all(isinstance(l, list) and 0 < len(l) <= 12 and all(isinstance(t, str) and 0 < len(t) <= 200 for t in l) for l in nouveau.values()):
+        refus("nouveautes.json incomplet")
     corps = json.dumps({
         "schema": 1, "appId": "MKOptimizer", "channel": CANAL, "version": a["Version"], "sequence": int(ici.timestamp()),
         "publishedUtc": date(ici), "expiresUtc": date(ici + datetime.timedelta(days=90)),
         "packageFile": nom, "packageSha256": sha, "packageSize": len(octets), "minimumSafeVersion": "0.0.0",
-        "revokedVersions": [], "downgradeAuthorized": False, "notes": None}, indent=2).encode()
+        "revokedVersions": [], "downgradeAuthorized": False, "notes": json.dumps(nouveau, ensure_ascii=False)}, indent=2).encode()
     m = d / f"mk-release.{CANAL}.json"
     m.write_bytes(corps)
     sig = ssl("dgst", "-sha256", "-keyform", "DER", "-sign", cle, str(m))
