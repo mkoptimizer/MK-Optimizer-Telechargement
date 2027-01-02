@@ -1,0 +1,42 @@
+{
+ "fr": [
+  "Assistant : pose ta question directement depuis l'accueil.",
+  "Changer de PC : écris au support en un clic : il délie l'ancien PC.",
+  "HDR : changer la vitesse de l'écran ne touche plus au HDR.",
+  "Tweaks : plus de 100 réglages à cocher, et tes logiciels installés d'un coup.",
+  "Réseau : mesure ta connexion, l'améliore, et montre l'avant et l'après.",
+  "Tes FPS en jeu : affichés dans un coin de l'écran, et suivis jeu par jeu.",
+  "La note de ton PC : un vrai test, composant par composant.",
+  "Éteindre un réglage : chaque réglage déjà actif peut maintenant être coupé."
+ ],
+ "en": [
+  "Assistant: ask your question right from the home page.",
+  "Changing PC: write to support in one click: they unlink the old PC.",
+  "HDR: changing the screen speed no longer affects HDR.",
+  "Tweaks: more than 100 settings to check, and your apps installed in one go.",
+  "Network: measures your connection, improves it, and shows the before and after.",
+  "Your FPS in game: shown in a corner of the screen, and tracked game by game.",
+  "Your PC's score: a real test, part by part.",
+  "Turn a setting off: every setting that is already on can now be turned off."
+ ],
+ "es": [
+  "Asistente: haz tu pregunta directamente desde el inicio.",
+  "Cambiar de PC: escribe al soporte en un clic: desvincula el PC antiguo.",
+  "HDR: cambiar la velocidad de la pantalla ya no afecta al HDR.",
+  "Tweaks: más de 100 ajustes para marcar, y tus programas instalados de una vez.",
+  "Red: mide tu conexión, la mejora y muestra el antes y el después.",
+  "Tus FPS en el juego: en una esquina de la pantalla, y seguidos juego por juego.",
+  "La nota de tu PC: una prueba real, componente por componente.",
+  "Apagar un ajuste: cada ajuste que ya está activo ahora se puede desactivar."
+ ],
+ "ru": [
+  "Ассистент: задай вопрос прямо с главной страницы.",
+  "Смена ПК: напиши в поддержку в один клик: старый ПК отвяжут.",
+  "HDR: смена частоты экрана больше не влияет на HDR.",
+  "Твики: больше 100 настроек и установка программ одним разом.",
+  "Сеть: измеряет соединение, улучшает его и показывает до и после.",
+  "Твои FPS в игре: в углу экрана и отдельно по каждой игре.",
+  "Оценка твоего ПК: настоящий тест каждой детали.",
+  "Отключить настройку: любую уже включённую настройку теперь можно отключить."
+ ]
+}
